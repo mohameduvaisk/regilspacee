@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Link } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { Plane } from "lucide-react";
+import { Pencil } from "lucide-react";
 
 // Components
 import { SiteHeader } from "./components/site-header";
@@ -244,7 +244,7 @@ function ServicesPage() {
               transition={{ duration: 3, ease: "linear" }}
               className="absolute left-0 bottom-0 pointer-events-none"
             >
-              <Plane className="h-16 w-16 text-white" />
+              <Pencil className="h-16 w-16 text-white" />
             </motion.div>
 
             <motion.div
@@ -309,10 +309,21 @@ function ServicesPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, delay: 0.05 * i }}
-              className="aspect-square sm:aspect-[4/3] md:aspect-square w-full max-w-lg rounded-3xl bg-foreground text-background p-8 sm:p-10 flex flex-col justify-between border border-foreground/20"
+              className="aspect-square sm:aspect-[4/3] md:aspect-square w-full max-w-lg rounded-3xl bg-foreground text-background p-8 sm:p-10 flex flex-col justify-between border border-foreground/20 relative overflow-hidden group"
             >
-              <span className="font-display text-6xl">0{i + 1}</span>
-              <div>
+              <div className="absolute inset-0 z-0">
+                <video
+                  src={`/sr${i + 1}.mp4`}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/60 transition-opacity duration-500 group-hover:opacity-50" />
+              </div>
+              <span className="font-display text-6xl relative z-10">0{i + 1}</span>
+              <div className="relative z-10">
                 <h3 className="font-display text-3xl sm:text-4xl">{s.t}</h3>
                 <p className="mt-3 text-background/70">{s.d}</p>
               </div>

@@ -2,16 +2,16 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 
 const ROADMAP = [
-  { year: "Now", title: "Design Intelligence", body: "AI-led analysis bridging creativity and computation." },
-  { year: "Q2", title: "Generative Concepts", body: "Multiple optioneering driven by site, climate, and brief." },
-  { year: "Q3", title: "Performance Engine", body: "Cost, daylight, energy and risk simulated before execution." },
-  { year: "Next", title: "Automation Suite", body: "Tools that automate repetitive tasks so professionals create." },
+  { year: "1.", title: "Design Intelligence", body: "AI-led analysis bridging creativity and computation." },
+  { year: "2.", title: "Generative Concepts", body: "Multiple optioneering driven by site, climate, and brief." },
+  { year: "3.", title: "Performance Engine", body: "Cost, daylight, energy and risk simulated before execution." },
+  { year: "4.", title: "Automation Suite", body: "Tools that automate repetitive tasks so professionals create." },
 ];
 
 const QA = [
   { q: "What is the DOS Formula?", a: "A structured, data-driven methodology that turns subjective design into measurable outcomes." },
   { q: "How does it reduce risk?", a: "By simulating cost, daylight, energy and building performance before execution." },
-  { q: "Does it limit creativity?", a: "No — it expands it. We generate more options so clients focus on the best ones." },
+  { q: "Does it limit creativity?", a: "No — it expands it. We generate more options so clients focus on the best ones. It increases the time of conceptual stage in a design." },
   { q: "Can it work at any scale?", a: "Yes. From an interior fitout to a masterplan, the system scales with the brief." },
 ];
 
@@ -100,10 +100,10 @@ export function HomeSections() {
             </div>
             <div className="md:col-span-7 grid sm:grid-cols-2 gap-4">
               {[
-                { t: "Measure", d: "Quantify daylight, energy, flow, cost." },
-                { t: "Compare", d: "Stack option side by side, objectively." },
-                { t: "Optimize", d: "Iterate to the best performing design." },
-                { t: "Decide", d: "Choose with data, not opinion." },
+                { t: "Measure", d: "Quantify daylight, energy, flow, cost.", img: "/measure.png" },
+                { t: "Compare", d: "Stack option side by side, objectively.", img: "/compare.png" },
+                { t: "Optimize", d: "Iterate to the best performing design.", img: "/optimize.png" },
+                { t: "Decide", d: "Choose with data, not opinion.", img: "/decide.png" },
               ].map((c, i) => (
                 <motion.div
                   key={c.t}
@@ -111,12 +111,28 @@ export function HomeSections() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.6 }}
-                  className="aspect-square p-6 border border-background/20 rounded-3xl flex flex-col justify-between hover:bg-background hover:text-foreground transition-colors duration-500 group"
+                  className="aspect-square border border-background/20 rounded-3xl overflow-hidden relative group cursor-pointer bg-zinc-950"
                 >
-                  <span className="font-display text-5xl">0{i + 1}</span>
-                  <div>
-                    <h3 className="font-display text-2xl">{c.t}</h3>
-                    <p className="text-sm opacity-70 mt-2">{c.d}</p>
+                  {/* Background Image and Gradient Overlay */}
+                  {c.img && (
+                    <div className="absolute inset-0 z-0">
+                      <img
+                        src={c.img}
+                        alt={c.t}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      {/* Premium gradient overlay for absolute readability */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/20 transition-opacity duration-500 group-hover:opacity-85" />
+                    </div>
+                  )}
+
+                  {/* Content Overlay */}
+                  <div className="relative z-10 h-full p-6 flex flex-col justify-between text-background">
+                    <span className="font-display text-5xl opacity-80 group-hover:opacity-100 transition-opacity duration-300">0{i + 1}</span>
+                    <div>
+                      <h3 className="font-display text-2xl group-hover:translate-x-1 transition-transform duration-300">{c.t}</h3>
+                      <p className="text-sm opacity-70 mt-2 group-hover:opacity-90 transition-opacity duration-300">{c.d}</p>
+                    </div>
                   </div>
                 </motion.div>
               ))}

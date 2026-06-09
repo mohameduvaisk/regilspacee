@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, motion, useMotionValueEvent } from "framer-motion";
 
-const FRAME_COUNT = 141;
-const framePath = (i) => `/frames/${String(i).padStart(3, "0")}.jpg`;
+const FRAME_COUNT = 36;
+const framePath = (i) => `/frames/${String(4 * i - 3).padStart(3, "0")}.jpg`;
 
 export function HeroFrames() {
   const containerRef = useRef(null);
